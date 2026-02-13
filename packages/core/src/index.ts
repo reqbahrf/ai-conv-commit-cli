@@ -31,7 +31,7 @@ export async function generateConventionalCommit(
   const provider = new GeminiProvider();
   return provider.generate(diff, {
     apiKey,
-    model: options.model || config.defaultModel || 'gemini-2.0-flash-001',
+    model: options.model || config.defaultModel,
   });
 }
 

@@ -3,7 +3,10 @@
 import { program } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
-import { prompt } from 'enquirer';
+import pkg from 'enquirer';
+
+const { prompt } = pkg;
+
 import { generateConventionalCommit } from '@ai-conv-commit-cli/core';
 import { execa } from 'execa';
 import { loadConfig, saveConfig, CONFIG_PATH } from '@ai-conv-commit-cli/core';
@@ -34,8 +37,8 @@ program
       {
         type: 'input',
         name: 'defaultModel',
-        message: 'Default model (leave empty for gemini-2.0-flash-001)',
-        initial: config.defaultModel || 'gemini-2.0-flash-001',
+        message: 'Default model (leave empty for gemini-flash-latest)',
+        initial: config.defaultModel || 'gemini-flash-latest',
       },
     ]);
 

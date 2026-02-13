@@ -14,8 +14,8 @@ export class GeminiProvider {
     }
 
     const ai = new GoogleGenerativeAI(apiKey);
-    const model = options.model || 'gemini-2.0-flash-001';
-    const genModel = ai.getGenerativeModel({ model: 'gemini-2.0-flash-001' });
+    const model = options.model || 'gemini-flash-latest';
+    const genModel = ai.getGenerativeModel({ model });
 
     const result = await genModel.generateContent({
       contents: [
